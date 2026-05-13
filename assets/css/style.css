@@ -1,0 +1,590 @@
+/* Основні налаштування */
+:root {
+    --primary-color: #FF9EAA; /* Рожевий як на скріншотах */
+    --text-dark: #333333;
+    --bg-light: #FFF8F6;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* Контейнер вітальної сторінки */
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 30px;
+    text-align: center;
+}
+
+.welcome-logo {
+    width: 180px; /* Трохи збільшимо, щоб краще було видно персонажа */
+    height: 180px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Можна додати легке світіння, як на макетах */
+    filter: drop-shadow(0 10px 20px rgba(255, 158, 170, 0.3));
+}
+
+.welcome-screen h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.welcome-screen p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 40px;
+    max-width: 300px;
+}
+
+/* Кнопки */
+.btn-group {
+    width: 100%;
+    max-width: 320px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(255, 158, 170, 0.4);
+}
+
+.btn-outline {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 25px;
+    background: var(--white);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #888;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    background: #fdfdfd;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 25px;
+    background: var(--white);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #888;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    background: #fdfdfd;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+/* Кнопка Повернутися */
+.back-nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+}
+
+.btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #FF9EAA;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 12px;
+    transition: background 0.3s;
+}
+
+.btn-back:hover {
+    background: rgba(255, 158, 170, 0.1);
+}
+
+/* Щоб кнопка не наїжджала на контент на маленьких екранах */
+.auth-container {
+    position: relative;
+    padding-top: 60px; /* Додаємо відступ зверху */
+}
+/* Контейнери додатка */
+.app-body { background-color: #FFF9F7; padding-bottom: 80px; }
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: transparent;
+}
+
+.balance-card {
+    background: white;
+    margin: 10px 20px;
+    padding: 40px 20px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.balance-card h2 span { color: #FF9EAA; }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 0 20px;
+    margin-top: 20px;
+}
+
+.stat-item {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.stat-value { font-size: 1.5rem; font-weight: bold; color: #FF9EAA; display: block; }
+.stat-label { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+
+/* Нижня навігація */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #CCC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+}
+
+.nav-item.active { color: #FF9EAA; }
+
+/* FAB Кнопка (Плюс по центру) */
+.fab-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: #FF9EAA;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-size: 2rem;
+    box-shadow: 0 10px 20px rgba(255, 158, 170, 0.4);
+    z-index: 100;
+}
+
+:root {
+    --bg-color: #FFF9F7;
+    --card-bg: #FFFFFF;
+    --text-main: #333333;
+    --text-secondary: #888888;
+    --accent: #FF9EAA;
+    --nav-bg: #FFFFFF;
+}
+
+.dark-theme {
+    --bg-color: #1A1A1A;
+    --card-bg: #2D2D2D;
+    --text-main: #F5F5F5;
+    --text-secondary: #AAAAAA;
+    --nav-bg: #252525;
+}
+
+/* Глобальні налаштування маштабу */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+/* Адаптивна сітка статистики */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.stat-item {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Картка балансу */
+.balance-card {
+    background: var(--card-bg);
+    margin: 20px;
+    padding: 30px;
+    border-radius: 32px;
+    text-align: center;
+}
+
+/* Нижня навігація */
+.bottom-nav {
+    background: var(--nav-bg);
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-item i {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+/* Контейнер для графіка, щоб він не вилазив */
+.chart-container {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    height: 70px;
+}
+
+.nav-item {
+    flex: 1; /* Рівномірний розмір для 4-х кнопок */
+    text-align: center;
+}
+
+/* Центральна кнопка + */
+.nav-item-center {
+    flex: 0 0 70px; /* Фіксований більший розмір */
+    margin-top: -35px; /* Виступає вгору */
+}
+
+.fab-btn {
+    width: 65px;
+    height: 65px;
+    background: var(--accent);
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(255, 158, 170, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    border: 5px solid var(--bg-color); /* Візуальний відступ */
+}
+/* Основний контейнер модального вікна */
+.modal {
+    display: none; /* Приховано за замовчуванням */
+    position: fixed;
+    z-index: 2000; /* Має бути вище за навігацію */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Напівпрозорий фон */
+    backdrop-filter: blur(8px); /* Ефект розмиття фону */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Контент всередині вікна (біла картка) */
+.modal-content {
+    background-color: var(--card-bg);
+    margin: auto;
+    padding: 30px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%); /* Центрування по вертикалі */
+}
+/* Базові налаштування для всього контенту */
+.app-content {
+    width: 100%;
+    max-width: 500px; /* За замовчуванням мобільний вигляд */
+    margin: 0 auto;
+    padding-bottom: 100px;
+}
+
+/* Адаптація під десктоп */
+@media (min-width: 1024px) {
+    .app-content {
+        max-width: 1200px; /* Розширюємо для ПК */
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Ділимо на дві колонки */
+        gap: 30px;
+        padding-top: 40px;
+    }
+
+    .balance-card {
+        grid-column: 1 / -1; /* Баланс на всю ширину зверху */
+        margin: 0 !important;
+    }
+
+    .stats-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 !important;
+    }
+
+    .chart-section {
+        margin: 0 !important;
+        height: 100% !important;
+    }
+
+    .bottom-nav {
+        max-width: 600px; /* Навігація на ПК не на весь екран */
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+        border-radius: 40px;
+    }
+}
+
+/* Повернення старого вигляду модалки */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.1); /* Світліший фон */
+    backdrop-filter: blur(15px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 40px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 30px 60px rgba(255, 158, 170, 0.15); /* М'яка рожева тінь */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+/* Основний контейнер для мобільних */
+.app-container {
+    width: 100%;
+    max-width: 500px; /* Обмеження ширини для десктопів */
+    margin: 0 auto;
+    padding: 20px 16px;
+    box-sizing: border-box;
+}
+
+/* Картки меню (Особисті дані, Статистика тощо) */
+.menu-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+/* Щоб текст не вилазив за межі екрана */
+.item-info {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Нижня панель навігації (важливо закріпити її знизу) */
+.navbar-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #fff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: constant(safe-area-inset-bottom); /* для iPhone X+ */
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+/* Основний контейнер для мобільних */
+.app-container {
+    width: 100%;
+    max-width: 500px; /* Обмеження ширини на десктопі */
+    margin: 0 auto;
+    /* Зменшуємо верхній відступ, додаємо бокові та великий нижній під панель */
+    padding: 20px 16px 100px;
+    box-sizing: border-box; /* Важливо для правильного розрахунку ширини */
+}
+.menu-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 16px; /* Менші відступи */
+    border-radius: 20px; /* Трохи менше закруглення */
+    margin-bottom: 12px; /* Компактніша відстань між картками */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); /* Легша тінь */
+}
+
+/* Для іконок */
+.icon-box {
+    width: 40px; /* Менші іконки */
+    height: 40px;
+    border-radius: 10px;
+    margin-right: 12px; /* Відступ від іконки до тексту */
+}
+
+/* Для тексту в картках */
+.item-info {
+    flex: 1;
+}
+
+.item-title {
+    font-size: 1rem; /* Стандартний розмір тексту */
+    font-weight: 700;
+}
+.payment-box {
+    background: #fff;
+    padding: 24px; /* Менші відступи всередині */
+    border-radius: 25px;
+    width: 100%; /* Займає всю ширину */
+    box-sizing: border-box;
+}
+
+.form-group input {
+    width: 100%; /* Ввід на всю ширину */
+    padding: 16px; /* Більше місця для натискання */
+    border-radius: 12px;
+    font-size: 1rem; /* Щоб iOS не масштабував екран при фокусі */
+    box-sizing: border-box;
+}
+
+/* Кнопка оплати */
+.btn-pay {
+    width: 100%;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.navbar-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #fff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    z-index: 1000; /* Щоб була поверх всього контенту */
+    /* Підтримка safe area для нових iPhone */
+    padding-bottom: env(safe-area-inset-bottom);
+}

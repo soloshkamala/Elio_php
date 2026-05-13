@@ -1,0 +1,16 @@
+{
+  "name": "ELIO: Психологічна підтримка",
+  "short_name": "ELIO",
+  "description": "Додаток для відслідковування панічних атак",
+  "start_url": "index.php",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4A90E2",
+  "icons": [
+    {
+      "src": "assets/img/ELIO_LOGO_APP.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ]
+}
