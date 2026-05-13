@@ -1,7 +1,7 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) { session_start(); }
 require_once 'includes/db_connect.php';
-
+$back_url = ($_SESSION['role'] === 'psychologist') ? 'psychologist_dashboard.php' : 'psychologists.php';
 if (!isset($_SESSION['user_id']) || !isset($_GET['user_id'])) {
     header("Location: schedule.php");
     exit();
@@ -63,7 +63,7 @@ $user = $stmt->fetch();
 <body>
 
 <div class="chat-header">
-    <a href="psychologist_dashboard.php" class="btn-back">
+    <a href="<?= $back_url ?>" class="btn-back">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </a>
     <span class="header-title"><?= htmlspecialchars($user['full_name']) ?></span>
